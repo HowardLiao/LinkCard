@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>LinkCard ‧ 智慧多連結電子名片系統 | All Links in One Link</title>
+  <title>廖倫豪 博士 ‧ 官方多連結商務名片 | Howard Liao Ph.D.</title>
   
   <!-- SEO & OpenGraph -->
-  <meta name="description" content="LinkCard ‧ 智慧多連結電子名片與微型官網系統，整合個人品牌、社群多連結、數位名片交換、台灣在地商務導流與即時流量分析儀表板。">
-  <meta property="og:title" content="LinkCard ‧ 智慧多連結電子名片系統">
-  <meta property="og:description" content="All Links in One Link ‧ 輕鬆擁有微型官網品牌形象，支援多連結管理、即時外觀切換、商品與社群櫥窗、一鍵交換名片與數據中心。">
+  <meta name="description" content="廖倫豪 博士 (Howard Liao, Ph.D.) 官方多連結商務名片與微型官網系統，整合個人品牌、C-Level 架構藍圖、數位名片交換與商務對接通道。">
+  <meta property="og:title" content="廖倫豪 博士 ‧ 官方多連結商務名片">
+  <meta property="og:description" content="All Links in One Link ‧ 廖倫豪 博士官方數位名片與微型官網，支援多連結導流、外觀切換、高管櫥窗與商務數據儀表板。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/avatar.png">
 
@@ -1123,7 +1123,7 @@
         <div class="brand-logo-icon">
           <i data-lucide="layers" style="width: 20px; height: 20px;"></i>
         </div>
-        <span>LinkCard</span>
+        <span>Howard Liao Ph.D.</span>
       </div>
       <div class="masthead-actions">
         <button class="btn-icon" onclick="openShareModal()" title="分享名片" style="flex-shrink:0;">
@@ -1372,8 +1372,8 @@
             <i data-lucide="zap" style="width: 48px; height: 48px; color: var(--accent-gold); opacity: 0.8;"></i>
           </div>
           <div class="product-details">
-            <div class="product-title">LinkCard 企業專屬品牌系統</div>
-            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">專為自媒體、創作者與團購主量身打造，一頁式微官網與分銷導購。</p>
+            <div class="product-title">企業級微型官網與數位品牌系統</div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">專為高階主管與專業顧問量身打造，一頁式微型官方網站與多雲導流對接。</p>
             <div class="product-price-row">
               <div class="product-price">免費啟用</div>
               <button class="btn-buy-mini" onclick="openQRCodeModal(); trackClick('啟用系統')">即刻開通</button>
@@ -1558,7 +1558,7 @@
 
     <!-- 底部聲明與品牌 -->
     <footer style="margin-top: 36px; text-align: center; font-size: 12px; color: var(--text-subtle);">
-      <p style="margin-bottom: 4px;">LinkCard ‧ All links in one link</p>
+      <p style="margin-bottom: 4px;">Howard Liao Ph.D. ‧ All Links in One Place</p>
       <p class="font-mono">© 2026 Howard Liao Ph.D. ｜ 智慧電子名片系統</p>
     </footer>
 
@@ -1684,7 +1684,7 @@
     // 風格切換系統
     function setTheme(themeName, cardElement) {
       document.body.setAttribute('data-theme', themeName);
-      localStorage.setItem('linkcard_theme', themeName);
+      localStorage.setItem('executive_theme', themeName);
 
       document.querySelectorAll('.theme-option-card').forEach(c => c.classList.remove('active'));
       if (cardElement) cardElement.classList.add('active');
@@ -1694,7 +1694,7 @@
 
     // 載入保存之風格偏好
     window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('linkcard_theme') || 'pharaoh';
+      const savedTheme = localStorage.getItem('executive_theme') || 'pharaoh';
       document.body.setAttribute('data-theme', savedTheme);
       
       const themeCards = document.querySelectorAll('.theme-option-card');
@@ -1786,7 +1786,7 @@
     function shareViaNavigator() {
       if (navigator.share) {
         navigator.share({
-          title: 'LinkCard ‧ 廖倫豪 博士 電子名片',
+          title: '廖倫豪 博士 官方電子名片',
           text: '廖倫豪 博士 (Howard Liao, Ph.D.) ｜ CIO ‧ CISO ‧ 前向部署 AI 架構師',
           url: window.location.href
         }).catch(err => console.log('Share error:', err));
@@ -1797,18 +1797,18 @@
 
     // 流量追蹤與遙測模擬
     function trackClick(label) {
-      let clicks = parseInt(localStorage.getItem('linkcard_clicks') || '6420');
+      let clicks = parseInt(localStorage.getItem('executive_clicks') || '6420');
       clicks += 1;
-      localStorage.setItem('linkcard_clicks', clicks);
+      localStorage.setItem('executive_clicks', clicks);
       const clickEl = document.getElementById('clickCount');
       if (clickEl) clickEl.innerText = clicks.toLocaleString();
       console.log(`[Telemetry] Click tracked: ${label}, total: ${clicks}`);
     }
 
     function simulateVisit() {
-      let views = parseInt(localStorage.getItem('linkcard_views') || '24850');
+      let views = parseInt(localStorage.getItem('executive_views') || '24850');
       views += 1;
-      localStorage.setItem('linkcard_views', views);
+      localStorage.setItem('executive_views', views);
       const viewEl = document.getElementById('viewCount');
       if (viewEl) viewEl.innerText = views.toLocaleString();
     }
