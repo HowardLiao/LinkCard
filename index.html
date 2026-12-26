@@ -1217,20 +1217,30 @@
     <section class="tab-panel active" id="panel-links">
       <div class="link-card-group">
         
-        <!-- Link 1: 作品集 -->
-        <a href="https://howardliao.github.io/portfolio/" target="_blank" class="link-action-card" onclick="trackClick('數位作品集')">
-          <div class="link-card-left">
-            <div class="link-icon-box">
-              <i data-lucide="globe"></i>
+        <!-- Link 1: 作品集與個人經歷 -->
+        <a href="https://howardliao.github.io/portfolio/" target="_blank" class="link-action-card" onclick="trackClick('數位作品集')" style="flex-direction: column; align-items: stretch; gap: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <div class="link-card-left">
+              <div class="link-icon-box">
+                <i data-lucide="globe"></i>
+              </div>
+              <div>
+                <div class="link-info-title">Howard 博士官方作品集 ＆ 個人完整經歷</div>
+                <div class="link-info-desc">CIO / VP of Technology ‧ 27 年 IT 經歷與高管架構藍圖</div>
+              </div>
             </div>
-            <div>
-              <div class="link-info-title">Howard 博士官方作品集</div>
-              <div class="link-info-desc">C-Level 架構藍圖 ‧ 企業級高可用多雲架構</div>
+            <div class="link-card-right">
+              <span class="badge-highlight">Official</span>
+              <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
             </div>
           </div>
-          <div class="link-card-right">
-            <span class="badge-highlight">Official</span>
-            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          <!-- 個人精華介紹折疊/展示區塊 -->
+          <div style="background: var(--bg-card-alt); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.6; color: var(--text-muted);">
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="user-check" style="width: 14px; height: 14px; color: var(--accent);"></i>
+              <span>個人經歷與核心專長簡介</span>
+            </div>
+            現任跨國網絡科技與娛樂平台集團副總暨 IT Director，直報 Global CIO。27 年 IT 經歷涵蓋高科技製造、遊戲與網絡平台、外商軟體與系統整合。專長為 SAP ERP、雲原生架構（GKE、MongoDB Atlas）、DevSecOps 與資安治理（ISO 27001／42001 主任稽核員）。代表成果：主導遊戲平台雲原生轉型，多雲總持有成本降低 30%，獲 Google Cloud 選為 APAC 客戶成功案例；導入 AIoT 良率預測模型，關鍵產品良率提升 15%。
           </div>
         </a>
 
