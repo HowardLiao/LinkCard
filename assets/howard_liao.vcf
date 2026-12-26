@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:廖;倫豪;;博士;
+FN:廖倫豪 博士 (Howard Liao, Ph.D.)
+ORG:盛欣網絡 ｜ 上市櫃科技娛樂集團 (6542.TWO)
+TITLE:CIO / CISO / CDAIO 資訊長 暨 前向部署 AI 架構師
+TEL;TYPE=CELL,VOICE,PREF:+886 975 323 161
+EMAIL;TYPE=INTERNET,PREF:liao.howard@gmail.com
+EMAIL;TYPE=WORK:Liao.Howard@shengxingamers.com
+X-LINE:howardliao
+URL;TYPE=WORK:https://howardliao.github.io/portfolio/
+NOTE:Forward-Deployed AI Architect & Player-Coach C-Level Executive. 專長：$10M+ 資本與架構治理、100% Zero Outage 多雲高可用、-30% TCO 成本架構優化、+100% 敏捷部署。LINE ID: howardliao
+END:VCARD

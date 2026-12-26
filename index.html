@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LinkCard ‧ 智慧多連結電子名片系統 | All Links in One Link</title>
+  
+  <!-- SEO & OpenGraph -->
+  <meta name="description" content="LinkCard ‧ 智慧多連結電子名片與微型官網系統，整合個人品牌、社群多連結、數位名片交換、台灣在地商務導流與即時流量分析儀表板。">
+  <meta property="og:title" content="LinkCard ‧ 智慧多連結電子名片系統">
+  <meta property="og:description" content="All Links in One Link ‧ 輕鬆擁有微型官網品牌形象，支援多連結管理、即時外觀切換、商品與社群櫥窗、一鍵交換名片與數據中心。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/avatar.png">
+
+  <!-- PWA Manifest & Favicon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <meta name="theme-color" content="#E87524">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Multi-Theme System
+       ========================================================================== */
+    :root {
+      /* Theme 1: 埃及法老 (Egyptian Pharaoh) - 預設 */
+      --bg-base: #FAF7F0;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #FBE8D7;
+      --border-color: #E7DFD5;
+      --border-accent: #E87524;
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+      --text-subtle: #78716C;
+      --accent: #E87524;
+      --accent-hover: #D96515;
+      --accent-soft: rgba(232, 117, 36, 0.12);
+      --accent-gold: #B45309;
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
+      --shadow-lg: 0 16px 36px rgba(28, 25, 23, 0.12);
+      --card-radius: 20px;
+      --btn-radius: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="obsidian"] {
+      /* Theme 2: 深曜石黑 (Deep Obsidian) */
+      --bg-base: #020617;
+      --bg-surface: #0B1120;
+      --bg-card: #0F172A;
+      --bg-card-alt: #1E293B;
+      --border-color: #1E293B;
+      --border-accent: #38BDF8;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --accent: #38BDF8;
+      --accent-hover: #0284C7;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-gold: #F59E0B;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="milan"] {
+      /* Theme 3: 米蘭琥珀 (Milan Editorial) */
+      --bg-base: #FDFBF7;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #FFFBEB;
+      --border-color: #E2E8F0;
+      --border-accent: #A83212;
+      --text-main: #2D3748;
+      --text-muted: #718096;
+      --text-subtle: #A0AEC0;
+      --accent: #A83212;
+      --accent-hover: #8D2A0F;
+      --accent-soft: rgba(168, 50, 18, 0.12);
+      --accent-gold: #D97706;
+      --shadow-sm: 0 2px 8px rgba(45, 55, 72, 0.05);
+      --shadow-md: 0 8px 24px rgba(45, 55, 72, 0.08);
+      --shadow-lg: 0 16px 36px rgba(45, 55, 72, 0.12);
+    }
+
+    [data-theme="emerald"] {
+      /* Theme 4: 帝國翡翠 (Imperial Emerald) */
+      --bg-base: #022C22;
+      --bg-surface: #064E3B;
+      --bg-card: #04382B;
+      --bg-card-alt: #065F46;
+      --border-color: #065F46;
+      --border-accent: #10B981;
+      --text-main: #F0FDF4;
+      --text-muted: #A7F3D0;
+      --text-subtle: #6EE7B7;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.2);
+      --accent-gold: #F59E0B;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="ninagawa"] {
+      /* Theme 5: 蜷川極繁 (Mika Ninagawa) */
+      --bg-base: #18051E;
+      --bg-surface: #280933;
+      --bg-card: #340C42;
+      --bg-card-alt: #48125C;
+      --border-color: #581C87;
+      --border-accent: #E11D48;
+      --text-main: #FDF2F8;
+      --text-muted: #F472B6;
+      --text-subtle: #E879F9;
+      --accent: #E11D48;
+      --accent-hover: #BE123C;
+      --accent-soft: rgba(225, 29, 72, 0.25);
+      --accent-gold: #FBBF24;
+      --shadow-sm: 0 2px 10px rgba(225, 29, 72, 0.2);
+      --shadow-md: 0 8px 25px rgba(225, 29, 72, 0.3);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ==========================================================================
+       2. Base Reset & Typography
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 90px; /* 為底部行動導覽留緩衝 */
+    }
+
+    /* 微型向量防護浮水印 */
+    .watermark-overlay {
+      position: fixed !important;
+      top: 0 !important; left: 0 !important;
+      width: 100vw !important; height: 100vh !important;
+      pointer-events: none !important;
+      z-index: 999999 !important;
+      opacity: 0.045 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' viewBox='0 0 260 140'%3E%3Ctext x='20' y='75' fill='%231C1917' font-family='-apple-system, BlinkMacSystemFont, Arial, sans-serif' font-weight='700' font-size='14' transform='rotate(-22 130 75)' letter-spacing='2'%3EHoward Liao Ph.D.%3C/text%3E%3C/svg%3E") !important;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       3. Main Layout Container
+       ========================================================================== */
+    .app-viewport {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    /* 頂部操作列 */
+    .masthead-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      min-width: 0;
+    }
+    .brand-logo span {
+      display: inline-block;
+    }
+    @media (max-width: 480px) {
+      .app-viewport {
+        padding: 12px 10px 40px;
+      }
+      .masthead-bar {
+        padding: 8px 10px;
+        margin-bottom: 16px;
+      }
+      .masthead-actions {
+        gap: 4px;
+      }
+      .btn-icon {
+        width: 30px;
+        height: 30px;
+      }
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .theme-picker-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brand-logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. Hero & Profile Section (Zero-Clip Standard)
+       ========================================================================== */
+    .profile-hero {
+      text-align: center;
+      position: relative;
+      margin-bottom: 24px;
+      padding: 24px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .hero-glow-bg {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 180px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    /* 高階頭像嚴格無裁切標準：210-240px 搭配呼吸空間 */
+    .avatar-container {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      box-shadow: 0 8px 24px var(--accent-soft);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 10%;
+      background: #E4EBEE;
+      display: block;
+    }
+
+    .verified-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .profile-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .profile-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .profile-bio {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto 16px;
+    }
+
+    /* 核心量化指標 Bento (4大指標) */
+    .bento-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .bento-metric-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .bento-metric-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .bento-metric-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 頂部快捷動作 (交換名片 / 撥號 / LINE / 導流) */
+    .hero-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px 10px;
+      border-radius: var(--btn-radius);
+      box-shadow: 0 4px 16px var(--accent-soft);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+
+    .btn-cta-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px 10px;
+      border-radius: var(--btn-radius);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. Segmented Navigation Tabs (微型官網核心導覽)
+       ========================================================================== */
+    .tab-pills-container {
+      display: flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 4px;
+      margin-bottom: 20px;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      box-shadow: var(--shadow-sm);
+      box-sizing: border-box;
+    }
+
+    .tab-pills-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-pill-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       6. Tab Content Panels
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+      width: 100%;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 連結卡片清單 (Links List) */
+    .link-card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .link-action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .link-action-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .link-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .link-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .link-info-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .link-info-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .link-card-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-highlight {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--accent);
+    }
+
+    /* ==========================================================================
+       7. Showcase & E-commerce Product Cards (櫥窗專區)
+       ========================================================================== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 120px;
+      background: var(--bg-card-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-thumb-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .product-details {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .btn-buy-mini {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-buy-mini:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       8. Analytics Dashboard (流量分析儀表板)
+       ========================================================================== */
+    .analytics-summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .analytics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .analytics-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .analytics-period {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-card-alt);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .metrics-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 12px 8px;
+      background: var(--bg-card-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .analytics-chart-wrap {
+      background: var(--bg-card-alt);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .chart-bar-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .chart-channel-name {
+      width: 70px;
+      font-weight: 600;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .chart-bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-gold) 100%);
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    .chart-bar-num {
+      width: 50px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       9. Contact & Card Modal / QR Code (實體名片與通訊交換)
+       ========================================================================== */
+    .business-card-physical {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-card-alt) 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .physical-chip {
+      width: 40px;
+      height: 28px;
+      background: linear-gradient(135deg, #E5B300 0%, #D97706 100%);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .physical-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .physical-en-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .physical-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .physical-info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .physical-qr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 14px;
+    }
+
+    .physical-qr-box {
+      width: 74px;
+      height: 74px;
+      background: #FFFFFF;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .physical-qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ==========================================================================
+       10. Theme Customizer Panel (風格自由配)
+       ========================================================================== */
+    .theme-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .theme-option-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-option-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .theme-option-card.active {
+      border-color: var(--accent);
+      background: var(--bg-card-alt);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    .theme-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    .theme-info-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .theme-info-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. Sticky Mobile Bottom Dock (行動端親和度核心)
+       ========================================================================== */
+    .mobile-bottom-dock {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 2147483647 !important;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="obsidian"] .mobile-bottom-dock {
+      background: rgba(11, 17, 32, 0.95);
+      border-top-color: #1E293B;
+    }
+
+    [data-theme="emerald"] .mobile-bottom-dock {
+      background: rgba(4, 56, 43, 0.95);
+      border-top-color: #065F46;
+    }
+
+    [data-theme="ninagawa"] .mobile-bottom-dock {
+      background: rgba(40, 9, 51, 0.95);
+      border-top-color: #581C87;
+    }
+
+    .dock-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      min-width: 60px;
+    }
+
+    .dock-nav-item.active {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .dock-nav-item i {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================================
+       12. Floating Action Button & Toast
+       ========================================================================== */
+    .toast-msg {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      background: var(--text-main);
+      color: var(--bg-base);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2147483647;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal 彈窗 */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 2147483646;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalPop 0.25s ease forwards;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding-bottom: 0 !important;
+      }
+      .masthead-bar, .mobile-bottom-dock, .tab-pills-container, .hero-cta-grid, .theme-picker-grid {
+        display: none !important;
+      }
+      .business-card-physical {
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .watermark-overlay {
+        opacity: 0.08 !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="pharaoh">
+
+  <!-- Micro-Watermark Overlay -->
+  <div class="watermark-overlay"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+    <span id="toastText">已複製至剪貼簿！</span>
+  </div>
+
+  <!-- Main Viewport -->
+  <main class="app-viewport">
+    
+    <!-- Masthead Header -->
+    <header class="masthead-bar">
+      <div class="brand-logo">
+        <div class="brand-logo-icon">
+          <i data-lucide="layers" style="width: 20px; height: 20px;"></i>
+        </div>
+        <span>LinkCard</span>
+      </div>
+      <div class="masthead-actions">
+        <button class="btn-icon" onclick="openShareModal()" title="分享名片" style="flex-shrink:0;">
+          <i data-lucide="share-2" style="width: 18px; height: 18px;"></i>
+        </button>
+        <button class="btn-icon" onclick="downloadVCard()" title="儲存聯絡人 vCard" style="flex-shrink:0;">
+          <i data-lucide="user-plus" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Profile Hero Section -->
+    <section class="profile-hero">
+      <div class="hero-glow-bg"></div>
+
+      <!-- Avatar with Zero-Clip Standard -->
+      <div class="avatar-wrapper">
+        <div class="avatar-container">
+          <img src="assets/avatar.png" alt="Howard Liao Ph.D." class="avatar-img" onerror="this.src='https://placehold.co/240x240/E87524/FFFFFF?text=Dr.+Liao'">
+        </div>
+        <div class="verified-badge" title="認證高管與架構師">
+          <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+        </div>
+      </div>
+
+      <h1 class="profile-name">廖倫豪 博士</h1>
+      <div class="profile-title font-mono">Howard Liao, Ph.D. ｜ CIO ‧ CISO ‧ CDAIO</div>
+      <p class="profile-bio">
+        前向部署 AI 架構師 ＆ C-Level 執行顧問。<br>
+        專注於多雲架構治理、100% Zero Outage 韌性工程、ISO 合規與企業數位轉型。
+      </p>
+
+      <!-- Bento 4大指標 (STAR/PAR) -->
+      <div class="bento-metrics-row">
+        <div class="bento-metric-card">
+          <div class="bento-metric-val">$10M+</div>
+          <div class="bento-metric-lbl">資本治理</div>
+        </div>
+        <div class="bento-metric-card">
+          <div class="bento-metric-val">100%</div>
+          <div class="bento-metric-lbl">零停機運營</div>
+        </div>
+        <div class="bento-metric-card">
+          <div class="bento-metric-val">-30%</div>
+          <div class="bento-metric-lbl">雲端 TCO</div>
+        </div>
+        <div class="bento-metric-card">
+          <div class="bento-metric-val">+100%</div>
+          <div class="bento-metric-lbl">部署速度</div>
+        </div>
+      </div>
+
+      <!-- Hero Call-to-Actions -->
+      <div class="hero-cta-grid">
+        <button class="btn-cta-primary" onclick="openQRCodeModal()">
+          <i data-lucide="qr-code" style="width: 18px; height: 18px;"></i>
+          <span>LINE 掃碼對接</span>
+        </button>
+        <button class="btn-cta-secondary" onclick="copyContactInfo()">
+          <i data-lucide="copy" style="width: 18px; height: 18px;"></i>
+          <span>複製聯絡資訊</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Segmented Navigation Chips -->
+    <nav class="tab-pills-container" role="tablist">
+      <button class="tab-pill-btn active" onclick="switchTab('links')" id="tabBtn-links" role="tab">
+        <i data-lucide="link-2" style="width: 16px; height: 16px;"></i>
+        <span>多連結</span>
+      </button>
+      <button class="tab-pill-btn" onclick="switchTab('showcase')" id="tabBtn-showcase" role="tab">
+        <i data-lucide="shopping-bag" style="width: 16px; height: 16px;"></i>
+        <span>精選櫥窗</span>
+      </button>
+      <button class="tab-pill-btn" onclick="switchTab('analytics')" id="tabBtn-analytics" role="tab">
+        <i data-lucide="bar-chart-3" style="width: 16px; height: 16px;"></i>
+        <span>數據中心</span>
+      </button>
+      <button class="tab-pill-btn" onclick="switchTab('card')" id="tabBtn-card" role="tab">
+        <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i>
+        <span>實體名片</span>
+      </button>
+      <button class="tab-pill-btn" onclick="switchTab('themes')" id="tabBtn-themes" role="tab">
+        <i data-lucide="palette" style="width: 16px; height: 16px;"></i>
+        <span>外觀風格</span>
+      </button>
+    </nav>
+
+    <!-- ==================== Tab 1: Links Panel ==================== -->
+    <section class="tab-panel active" id="panel-links">
+      <div class="link-card-group">
+        
+        <!-- Link 1: 作品集 -->
+        <a href="https://howardliao.github.io/portfolio/" target="_blank" class="link-action-card" onclick="trackClick('數位作品集')">
+          <div class="link-card-left">
+            <div class="link-icon-box">
+              <i data-lucide="globe"></i>
+            </div>
+            <div>
+              <div class="link-info-title">Howard 博士官方作品集</div>
+              <div class="link-info-desc">C-Level 架構藍圖 ‧ 企業級高可用多雲架構</div>
+            </div>
+          </div>
+          <div class="link-card-right">
+            <span class="badge-highlight">Official</span>
+            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          </div>
+        </a>
+
+        <!-- Link 2: CISO 專案 -->
+        <a href="https://howardliao.github.io/Howard_CISO/" target="_blank" class="link-action-card" onclick="trackClick('CISO資安治理')">
+          <div class="link-card-left">
+            <div class="link-icon-box">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <div>
+              <div class="link-info-title">Howard_CISO 資安治理戰情室</div>
+              <div class="link-info-desc">ISO 27001 / ISO 42001 實戰架構與合規防禦</div>
+            </div>
+          </div>
+          <div class="link-card-right">
+            <span class="badge-highlight">Security</span>
+            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          </div>
+        </a>
+
+        <!-- Link 3: LINE 官方對接 -->
+        <div class="link-action-card" style="cursor: pointer;" onclick="openQRCodeModal(); trackClick('LINE商務對接')">
+          <div class="link-card-left">
+            <div class="link-icon-box" style="color: #10B981; background: rgba(16, 185, 129, 0.1);">
+              <i data-lucide="message-circle"></i>
+            </div>
+            <div>
+              <div class="link-info-title">LINE 官方商務對接通道</div>
+              <div class="link-info-desc">LINE ID: howardliao ‧ 一鍵加好友商務洽談</div>
+            </div>
+          </div>
+          <div class="link-card-right">
+            <span class="badge-highlight" style="color: #10B981; border-color: #10B981; background: rgba(16, 185, 129, 0.1);">Fast Contact</span>
+            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          </div>
+        </div>
+
+        <!-- Link 4: Email 聯繫 -->
+        <a href="mailto:liao.howard@gmail.com" class="link-action-card" onclick="trackClick('高管信箱')">
+          <div class="link-card-left">
+            <div class="link-icon-box">
+              <i data-lucide="mail"></i>
+            </div>
+            <div>
+              <div class="link-info-title">高管聯絡信箱 (Email)</div>
+              <div class="link-info-desc">liao.howard@gmail.com ‧ 戰略諮詢與合作</div>
+            </div>
+          </div>
+          <div class="link-card-right">
+            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          </div>
+        </a>
+
+        <!-- Link 5: 行動電話一鍵直撥 -->
+        <a href="tel:+886975323161" class="link-action-card" onclick="trackClick('專線電話')">
+          <div class="link-card-left">
+            <div class="link-icon-box">
+              <i data-lucide="phone-call"></i>
+            </div>
+            <div>
+              <div class="link-info-title">商務專線電話直撥</div>
+              <div class="link-info-desc">+886 975 323 161 (0975-323161)</div>
+            </div>
+          </div>
+          <div class="link-card-right">
+            <i data-lucide="chevron-right" style="color: var(--text-muted); width: 18px;"></i>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: Showcase Panel ==================== -->
+    <section class="tab-panel" id="panel-showcase">
+      <div class="showcase-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-thumb">
+            <span class="product-thumb-badge">顧問諮詢</span>
+            <i data-lucide="cpu" style="width: 48px; height: 48px; color: var(--accent); opacity: 0.8;"></i>
+          </div>
+          <div class="product-details">
+            <div class="product-title">企業級 AI 架構與多雲容災諮詢</div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">全面診斷企業多雲高可用、FinOps 成本與大模型前向部署戰略。</p>
+            <div class="product-price-row">
+              <div class="product-price">專案報價</div>
+              <button class="btn-buy-mini" onclick="openQRCodeModal(); trackClick('預約AI顧問')">立即預約</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-thumb">
+            <span class="product-thumb-badge">專業稽核</span>
+            <i data-lucide="award" style="width: 48px; height: 48px; color: var(--accent-gold); opacity: 0.8;"></i>
+          </div>
+          <div class="product-details">
+            <div class="product-title">ISO 42001 / 27001 輔導認證</div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">主導稽核員等級四階制度規章建置、零信任架構落地與資安防禦。</p>
+            <div class="product-price-row">
+              <div class="product-price">企業訂製</div>
+              <button class="btn-buy-mini" onclick="openQRCodeModal(); trackClick('預約ISO輔導')">諮詢合約</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-thumb">
+            <span class="product-thumb-badge">實體名片</span>
+            <i data-lucide="credit-card" style="width: 48px; height: 48px; color: var(--accent); opacity: 0.8;"></i>
+          </div>
+          <div class="product-details">
+            <div class="product-title">NFC 晶片高質感金石實體名片</div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">全台唯一！結合電子名片與微型官網，輕碰手機秒讀名片與 LINE。</p>
+            <div class="product-price-row">
+              <div class="product-price">NT$ 980</div>
+              <button class="btn-buy-mini" onclick="openQRCodeModal(); trackClick('訂購NFC名片')">洽詢樣品</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-thumb">
+            <span class="product-thumb-badge">旗艦專利</span>
+            <i data-lucide="zap" style="width: 48px; height: 48px; color: var(--accent-gold); opacity: 0.8;"></i>
+          </div>
+          <div class="product-details">
+            <div class="product-title">LinkCard 企業專屬品牌系統</div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">專為自媒體、創作者與團購主量身打造，一頁式微官網與分銷導購。</p>
+            <div class="product-price-row">
+              <div class="product-price">免費啟用</div>
+              <button class="btn-buy-mini" onclick="openQRCodeModal(); trackClick('啟用系統')">即刻開通</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== Tab 3: Analytics Panel ==================== -->
+    <section class="tab-panel" id="panel-analytics">
+      <div class="analytics-summary-card">
+        <div class="analytics-header">
+          <div class="analytics-title">
+            <i data-lucide="activity" style="width: 18px; color: var(--accent);"></i>
+            <span>即時數據分析總覽</span>
+          </div>
+          <div class="analytics-period font-mono">2026 Q4 即時數據</div>
+        </div>
+
+        <!-- 3大數據統計 -->
+        <div class="metrics-stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="viewCount">24,850</div>
+            <div class="stat-lbl">總瀏覽人次</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="clickCount">6,420</div>
+            <div class="stat-lbl">連結點擊數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">25.8%</div>
+            <div class="stat-lbl">高轉換率</div>
+          </div>
+        </div>
+
+        <!-- 流量來源分佈 -->
+        <div class="analytics-chart-wrap">
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">社群渠道流量佔比</div>
+          
+          <div class="chart-bar-row">
+            <span class="chart-channel-name">LINE 官方</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill" style="width: 45%;"></div>
+            </div>
+            <span class="chart-bar-num">45%</span>
+          </div>
+
+          <div class="chart-bar-row">
+            <span class="chart-channel-name">Facebook</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill" style="width: 25%;"></div>
+            </div>
+            <span class="chart-bar-num">25%</span>
+          </div>
+
+          <div class="chart-bar-row">
+            <span class="chart-channel-name">Instagram</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill" style="width: 18%;"></div>
+            </div>
+            <span class="chart-bar-num">18%</span>
+          </div>
+
+          <div class="chart-bar-row">
+            <span class="chart-channel-name">Direct 直接</span>
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill" style="width: 12%;"></div>
+            </div>
+            <span class="chart-bar-num">12%</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== Tab 4: Physical Business Card Panel ==================== -->
+    <section class="tab-panel" id="panel-card">
+      <div class="business-card-physical">
+        <div class="physical-chip"></div>
+        <div class="physical-name">廖倫豪 博士</div>
+        <div class="physical-en-name font-mono">HOWARD LIAO, PH.D.</div>
+        
+        <div class="physical-info-list font-mono">
+          <div class="physical-info-item">
+            <i data-lucide="briefcase" style="width: 14px; height: 14px; color: var(--accent);"></i>
+            <span>資訊長 / 資安長 / 數位長 (CIO ‧ CISO ‧ CDAIO)</span>
+          </div>
+          <div class="physical-info-item">
+            <i data-lucide="phone" style="width: 14px; height: 14px; color: var(--accent);"></i>
+            <span>+886 975 323 161 (0975-323161)</span>
+          </div>
+          <div class="physical-info-item">
+            <i data-lucide="mail" style="width: 14px; height: 14px; color: var(--accent);"></i>
+            <span>liao.howard@gmail.com</span>
+          </div>
+          <div class="physical-info-item">
+            <i data-lucide="message-square" style="width: 14px; height: 14px; color: #10B981;"></i>
+            <span>LINE ID : howardliao</span>
+          </div>
+        </div>
+
+        <div class="physical-qr-row">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">感應 / 掃碼即刻保存</div>
+            <div style="font-size: 11px; color: var(--text-muted);">90mm × 54mm 標準高管規格</div>
+          </div>
+          <div class="physical-qr-box">
+            <img src="assets/line_qr.png" alt="LINE QR Code">
+          </div>
+        </div>
+      </div>
+
+      <!-- 下載與列印功能按鈕 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button class="btn-cta-primary" onclick="downloadVCard()">
+          <i data-lucide="download" style="width: 16px;"></i>
+          <span>下載電子名片 (.vcf)</span>
+        </button>
+        <button class="btn-cta-secondary" onclick="window.print()">
+          <i data-lucide="printer" style="width: 16px;"></i>
+          <span>列印實體名片樣品</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 5: Themes Panel ==================== -->
+    <section class="tab-panel" id="panel-themes">
+      <div style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">選擇系統外觀風格（即時切換）</div>
+      
+      <div class="theme-picker-grid">
+        
+        <!-- Theme 1: 埃及法老 -->
+        <div class="theme-option-card active" onclick="setTheme('pharaoh', this)">
+          <div class="theme-swatch" style="background: #E87524; border: 2px solid #FAF7F0;"></div>
+          <div>
+            <div class="theme-info-title">埃及法老</div>
+            <div class="theme-info-desc">象牙白底 ‧ 暖橘金高光</div>
+          </div>
+        </div>
+
+        <!-- Theme 2: 深曜石黑 -->
+        <div class="theme-option-card" onclick="setTheme('obsidian', this)">
+          <div class="theme-swatch" style="background: #020617; border: 2px solid #38BDF8;"></div>
+          <div>
+            <div class="theme-info-title">曜石黑戰情</div>
+            <div class="theme-info-desc">科技極黑 ‧ 霓虹天藍</div>
+          </div>
+        </div>
+
+        <!-- Theme 3: 米蘭琥珀 -->
+        <div class="theme-option-card" onclick="setTheme('milan', this)">
+          <div class="theme-swatch" style="background: #A83212; border: 2px solid #FFFBEB;"></div>
+          <div>
+            <div class="theme-info-title">米蘭琥珀</div>
+            <div class="theme-info-desc">優雅紙感 ‧ 陶土鐵鏽紅</div>
+          </div>
+        </div>
+
+        <!-- Theme 4: 帝國翡翠 -->
+        <div class="theme-option-card" onclick="setTheme('emerald', this)">
+          <div class="theme-swatch" style="background: #064E3B; border: 2px solid #10B981;"></div>
+          <div>
+            <div class="theme-info-title">帝國翡翠</div>
+            <div class="theme-info-desc">雪松深綠 ‧ 祖母綠光</div>
+          </div>
+        </div>
+
+        <!-- Theme 5: 蜷川極繁 -->
+        <div class="theme-option-card" onclick="setTheme('ninagawa', this)">
+          <div class="theme-swatch" style="background: #E11D48; border: 2px solid #18051E;"></div>
+          <div>
+            <div class="theme-info-title">蜷川極繁</div>
+            <div class="theme-info-desc">極繁紫黑 ‧ 艷麗桃紅</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 底部聲明與品牌 -->
+    <footer style="margin-top: 36px; text-align: center; font-size: 12px; color: var(--text-subtle);">
+      <p style="margin-bottom: 4px;">LinkCard ‧ All links in one link</p>
+      <p class="font-mono">© 2026 Howard Liao Ph.D. ｜ 智慧電子名片系統</p>
+    </footer>
+
+  </main>
+
+  <!-- ==================== Sticky Mobile Bottom Dock ==================== -->
+  <nav class="mobile-bottom-dock" id="mobileBottomDock">
+    <button class="dock-nav-item active" onclick="switchTab('links')" id="dockBtn-links">
+      <i data-lucide="link-2"></i>
+      <span>多連結</span>
+    </button>
+    <button class="dock-nav-item" onclick="switchTab('showcase')" id="dockBtn-showcase">
+      <i data-lucide="shopping-bag"></i>
+      <span>櫥窗</span>
+    </button>
+    <button class="dock-nav-item" onclick="switchTab('analytics')" id="dockBtn-analytics">
+      <i data-lucide="bar-chart-3"></i>
+      <span>數據</span>
+    </button>
+    <button class="dock-nav-item" onclick="switchTab('card')" id="dockBtn-card">
+      <i data-lucide="credit-card"></i>
+      <span>名片</span>
+    </button>
+    <button class="dock-nav-item" onclick="switchTab('themes')" id="dockBtn-themes">
+      <i data-lucide="palette"></i>
+      <span>風格</span>
+    </button>
+  </nav>
+
+  <!-- ==================== QR Code Modal ==================== -->
+  <div class="modal-overlay" id="qrModal" onclick="closeModalOnBg(event, 'qrModal')">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeModal('qrModal')">
+        <i data-lucide="x" style="width: 18px;"></i>
+      </button>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">掃碼加入 LINE 好友</div>
+      <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">LINE ID : <span class="font-mono" style="font-weight: 700; color: #10B981;">howardliao</span></div>
+      
+      <div style="width: 200px; height: 200px; margin: 0 auto 16px; background: #fff; padding: 12px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+        <img src="assets/line_qr.png" alt="LINE QR Code" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-cta-primary" style="flex: 1;" onclick="copyText('howardliao', 'LINE ID 已複製！')">
+          <i data-lucide="copy" style="width: 16px;"></i>
+          <span>複製 LINE ID</span>
+        </button>
+        <a href="https://line.me/ti/p/~howardliao" target="_blank" class="btn-cta-secondary" style="flex: 1;">
+          <i data-lucide="external-link" style="width: 16px;"></i>
+          <span>直接開啟</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Share Modal ==================== -->
+  <div class="modal-overlay" id="shareModal" onclick="closeModalOnBg(event, 'shareModal')">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeModal('shareModal')">
+        <i data-lucide="x" style="width: 18px;"></i>
+      </button>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">分享此電子名片</div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">將專屬微官網連結發送給合作夥伴或社群好友。</p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn-cta-primary" onclick="copyCurrentURL()">
+          <i data-lucide="link" style="width: 16px;"></i>
+          <span>複製微型官網網址</span>
+        </button>
+        <button class="btn-cta-secondary" onclick="shareViaNavigator()">
+          <i data-lucide="share" style="width: 16px;"></i>
+          <span>透過系統原生分享</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       13. Interactive Scripts & Telemetry Engine
+       ========================================================================== -->
+  <script>
+    // 初始化 Lucide 圖標
+    lucide.createIcons();
+
+    // 註冊 PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('SW register failed: ', err);
+        });
+      });
+    }
+
+    // 頁籤切換邏輯
+    function switchTab(tabId) {
+      // 隱藏所有 Panel
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      // 取消頂部按鈕 Active
+      document.querySelectorAll('.tab-pill-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      // 取消底部 Dock 按鈕 Active
+      document.querySelectorAll('.dock-nav-item').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // 啟用選中的 Panel 與按鈕
+      const targetPanel = document.getElementById('panel-' + tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      const topBtn = document.getElementById('tabBtn-' + tabId);
+      if (topBtn) topBtn.classList.add('active');
+
+      const dockBtn = document.getElementById('dockBtn-' + tabId);
+      if (dockBtn) dockBtn.classList.add('active');
+
+      // 重新觸發圖標渲染（以防動態內容更新）
+      lucide.createIcons();
+    }
+
+    // 風格切換系統
+    function setTheme(themeName, cardElement) {
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('linkcard_theme', themeName);
+
+      document.querySelectorAll('.theme-option-card').forEach(c => c.classList.remove('active'));
+      if (cardElement) cardElement.classList.add('active');
+
+      showToast(`已切換風格：${themeName}`);
+    }
+
+    // 載入保存之風格偏好
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('linkcard_theme') || 'pharaoh';
+      document.body.setAttribute('data-theme', savedTheme);
+      
+      const themeCards = document.querySelectorAll('.theme-option-card');
+      themeCards.forEach(c => {
+        if (c.getAttribute('onclick') && c.getAttribute('onclick').includes(savedTheme)) {
+          c.classList.add('active');
+        } else {
+          c.classList.remove('active');
+        }
+      });
+
+      // 模擬點擊量自增
+      simulateVisit();
+    });
+
+    // Toast 提示框
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      const text = document.getElementById('toastText');
+      text.innerText = msg;
+      toast.classList.add('show');
+      if (navigator.vibrate) navigator.vibrate([30, 40]);
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // 複製文字通用方法
+    function copyText(text, successMsg) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || '已成功複製！');
+        });
+      } else {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        showToast(successMsg || '已成功複製！');
+      }
+    }
+
+    // 複製聯絡資訊
+    function copyContactInfo() {
+      const contactText = "廖倫豪 博士 (Howard Liao, Ph.D.)\n電話: 0975-323161\n信箱: liao.howard@gmail.com\nLINE: howardliao\n作品集: https://howardliao.github.io/portfolio/";
+      copyText(contactText, '已複製 Howard 博士名片資訊！');
+    }
+
+    // 複製目前網址
+    function copyCurrentURL() {
+      copyText(window.location.href, '已複製電子名片專屬網址！');
+      closeModal('shareModal');
+    }
+
+    // 下載 vCard
+    function downloadVCard() {
+      const link = document.createElement('a');
+      link.href = 'assets/howard_liao.vcf';
+      link.download = 'Howard_Liao_Ph.D.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('已開始下載聯絡人 vCard！');
+      trackClick('下載vCard');
+    }
+
+    // 彈窗操作
+    function openQRCodeModal() {
+      document.getElementById('qrModal').classList.add('active');
+    }
+
+    function openShareModal() {
+      document.getElementById('shareModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    // 原生系統分享 API
+    function shareViaNavigator() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'LinkCard ‧ 廖倫豪 博士 電子名片',
+          text: '廖倫豪 博士 (Howard Liao, Ph.D.) ｜ CIO ‧ CISO ‧ 前向部署 AI 架構師',
+          url: window.location.href
+        }).catch(err => console.log('Share error:', err));
+      } else {
+        copyCurrentURL();
+      }
+    }
+
+    // 流量追蹤與遙測模擬
+    function trackClick(label) {
+      let clicks = parseInt(localStorage.getItem('linkcard_clicks') || '6420');
+      clicks += 1;
+      localStorage.setItem('linkcard_clicks', clicks);
+      const clickEl = document.getElementById('clickCount');
+      if (clickEl) clickEl.innerText = clicks.toLocaleString();
+      console.log(`[Telemetry] Click tracked: ${label}, total: ${clicks}`);
+    }
+
+    function simulateVisit() {
+      let views = parseInt(localStorage.getItem('linkcard_views') || '24850');
+      views += 1;
+      localStorage.setItem('linkcard_views', views);
+      const viewEl = document.getElementById('viewCount');
+      if (viewEl) viewEl.innerText = views.toLocaleString();
+    }
+  </script>
+</body>
+</html>

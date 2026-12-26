@@ -1,0 +1,16 @@
+{
+  "name": "LinkCard - 智慧多連結電子名片系統",
+  "short_name": "LinkCard",
+  "description": "All Links in One Link ‧ 台灣在地化智慧多連結電子名片與微型官網系統",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#E87524",
+  "icons": [
+    {
+      "src": "assets/avatar.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
