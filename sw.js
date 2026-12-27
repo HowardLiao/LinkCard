@@ -1,4 +1,4 @@
-const CACHE_NAME = 'executive-hub-v1';
+const CACHE_NAME = 'executive-hub-v2';
 const ASSETS = [
   './',
   './index.html',
